@@ -1,0 +1,40 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfig
+	File: /cloud-formation/status-app-secure.yaml:157-171
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		157 |   LaunchConfig:
+		158 |     Type: 'AWS::AutoScaling::LaunchConfiguration'
+		159 |     Properties:
+		160 |       ImageId: !Ref ImageId
+		161 |       SecurityGroups:
+		162 |       - !Ref InstanceSecurityGroup
+		163 |       AssociatePublicIpAddress: true
+		164 |       InstanceType: !Ref InstanceType
+		165 |       IamInstanceProfile: !Ref StatusAppInstanceProfile
+		166 |       UserData:
+		167 |         Fn::Base64: !Sub |
+		168 |           #!/bin/bash -ev
+		169 |           aws --region ${AWS::Region} s3 cp s3://membership-dist/${Stack}/${Stage}/status-app/status-app_1.0_all.deb .
+		170 |           dpkg -i status-app_1.0_all.deb
+		171 |           /opt/cloudwatch-logs/configure-logs application ${Stack} ${Stage} status-app /var/log/status-app/status-app.log
+
+
+No errors

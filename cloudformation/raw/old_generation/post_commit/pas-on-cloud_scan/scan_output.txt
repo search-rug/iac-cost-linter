@@ -1,0 +1,115 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 16, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.CPMMachine
+	File: /aws/PAS-Component-Single-Deployment.yaml:272-402
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PVWAMachine
+	File: /aws/PAS-Component-Single-Deployment.yaml:403-538
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PSMMachine
+	File: /aws/PAS-Component-Single-Deployment.yaml:539-653
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PSMPMachine
+	File: /aws/PAS-Component-Single-Deployment.yaml:654-765
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PTAMachine
+	File: /aws/PTA-Single-Deployment.yaml:202-290
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultMachine
+	File: /aws/Full-PAS-Deployment.yaml:481-558
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultDRMachine
+	File: /aws/Full-PAS-Deployment.yaml:559-629
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PVWAMachine
+	File: /aws/Full-PAS-Deployment.yaml:821-914
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.CPMMachine
+	File: /aws/Full-PAS-Deployment.yaml:915-1000
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PSMMachine
+	File: /aws/Full-PAS-Deployment.yaml:1001-1076
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.PSMPMachine
+	File: /aws/Full-PAS-Deployment.yaml:1077-1189
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultMachine
+	File: /aws/Vault-Single-Deployment.yaml:429-521
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultMachine
+	File: /aws/PAS-AIO-DR-Deployment.yaml:487-564
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultDRMachine
+	File: /aws/PAS-AIO-DR-Deployment.yaml:565-635
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ComponentsMachine
+	File: /aws/PAS-AIO-DR-Deployment.yaml:841-987
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VaultDRMachine
+	File: /aws/DRVault-Single-Deployment.yaml:368-439
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+
+No errors

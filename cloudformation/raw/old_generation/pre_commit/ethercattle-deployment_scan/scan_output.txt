@@ -1,0 +1,55 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 6, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.KafkaClusterLaunchTemplateStandard
+	File: /devops/infrastructure.yaml:446-505
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.NodeLaunchTemplate
+	File: /devops/snapshot_generator.yaml:333-463
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.MasterLaunchTemplate
+	File: /devops/replica_cluster.yaml:675-1229
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.ReplicaLaunchTemplate
+	File: /devops/replica_cluster.yaml:2341-2575
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.SnapshotterLaunchTemplate
+	File: /devops/replica_cluster.yaml:2658-2995
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::LaunchTemplate.FallbackLaunchTemplate
+	File: /devops/replica_cluster.yaml:3251-3314
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+
+No errors

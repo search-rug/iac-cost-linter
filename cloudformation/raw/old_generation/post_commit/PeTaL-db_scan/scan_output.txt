@@ -1,0 +1,23 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 1, Failed checks: 0, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	PASSED for resource: AWS::EC2::Instance.BIDARAEC2Instance
+	File: /dynamodb-cf-template.yaml:722-752
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+No errors

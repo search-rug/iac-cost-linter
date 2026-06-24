@@ -1,0 +1,1286 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 49, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/galahadStackLogging.template.yaml:431-454
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		431 |   ExcaliburServer:
+		432 |     Type: 'AWS::EC2::Instance'
+		433 |     Metadata:
+		434 |       Placeholder: Placeholder
+		435 |       'AWS::CloudFormation::Designer':
+		436 |         id: 8b2f1290-e334-4658-a135-cc1c90490a95
+		437 |     DependsOn: VirtUEAdminSubnet
+		438 |     Properties:
+		439 |       ImageId: ami-3e60b941 # note that this is a custom build of Excalibur
+		440 |       InstanceType: t2.micro
+		441 |       KeyName: !Ref KeyName
+		442 |       NetworkInterfaces:
+		443 |         - DeviceIndex: "0"
+		444 |           PrivateIpAddress: "172.30.128.128"
+		445 |           SubnetId: !Ref VirtUELoggingSubnet
+		446 |       Tags:
+		447 |         - Key: Project
+		448 |           Value: Virtue
+		449 |         - Key: Name
+		450 |           Value: !Join 
+		451 |             - ''
+		452 |             - - VirtUE-
+		453 |               - !Ref NameSuffix
+		454 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAD
+	File: /tools/cloud/galahadStackLogging.template.yaml:455-474
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		455 |   GalahadAD:
+		456 |     Type: 'AWS::EC2::Instance'
+		457 |     DependsOn: VirtUEAdminSubnet
+		458 |     Properties:
+		459 |       ImageId: ami-99dc07e6
+		460 |       InstanceType: t2.medium
+		461 |       KeyName: !Ref KeyName
+		462 |       NetworkInterfaces:
+		463 |         - DeviceIndex: "0"
+		464 |           PrivateIpAddress: "172.30.1.250"
+		465 |           SubnetId: !Ref VirtUEAdminSubnet
+		466 |       Tags:
+		467 |         - Key: Project
+		468 |           Value: Virtue
+		469 |         - Key: Name
+		470 |           Value: !Join 
+		471 |             - ''
+		472 |             - - VirtUE-
+		473 |               - !Ref NameSuffix
+		474 |               - '-AD'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadElasticSearch
+	File: /tools/cloud/galahadStackLogging.template.yaml:475-498
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		475 |   GalahadElasticSearch:
+		476 |     Type: 'AWS::EC2::Instance'
+		477 |     Metadata:
+		478 |       Placeholder: Placeholder
+		479 |       'AWS::CloudFormation::Designer':
+		480 |         id: 1c434563-0095-4e81-a6e3-dec53250469c
+		481 |     DependsOn: VirtUELoggingSubnet
+		482 |     Properties:
+		483 |       ImageId: ami-c85188b7
+		484 |       InstanceType: t2.micro
+		485 |       KeyName: !Ref KeyName
+		486 |       NetworkInterfaces:
+		487 |         - DeviceIndex: "0"
+		488 |           PrivateIpAddress: "172.30.128.129"
+		489 |           SubnetId: !Ref VirtUELoggingSubnet      
+		490 |       Tags:
+		491 |         - Key: Project
+		492 |           Value: Virtue
+		493 |         - Key: Name
+		494 |           Value: !Join 
+		495 |             - ''
+		496 |             - - VirtUE-
+		497 |               - !Ref NameSuffix
+		498 |               - '-ElasticSearch'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadRethinkDB
+	File: /tools/cloud/galahadStackLogging.template.yaml:499-522
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		499 |   GalahadRethinkDB:
+		500 |     Type: 'AWS::EC2::Instance'
+		501 |     Metadata:
+		502 |       Placeholder: Placeholder
+		503 |       'AWS::CloudFormation::Designer':
+		504 |         id: 2391e029-6d3b-4dc9-a37d-904afa122da4
+		505 |     DependsOn: VirtUELoggingSubnet        
+		506 |     Properties:
+		507 |       ImageId: ami-62538a1d
+		508 |       InstanceType: t2.micro
+		509 |       KeyName: !Ref KeyName
+		510 |       NetworkInterfaces:
+		511 |         - DeviceIndex: "0"
+		512 |           PrivateIpAddress: "172.30.128.130"
+		513 |           SubnetId: !Ref VirtUELoggingSubnet
+		514 |       Tags:
+		515 |         - Key: Project
+		516 |           Value: Virtue
+		517 |         - Key: Name
+		518 |           Value: !Join 
+		519 |             - ''
+		520 |             - - VirtUE-
+		521 |               - !Ref NameSuffix
+		522 |               - '-RethinkDB'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.APLSyslog
+	File: /tools/cloud/galahadStackLogging.template.yaml:523-546
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		523 |   APLSyslog:
+		524 |     Type: 'AWS::EC2::Instance'
+		525 |     Metadata:
+		526 |       Placeholder: Placeholder
+		527 |       'AWS::CloudFormation::Designer':
+		528 |         id: c00ebe8a-862d-4090-910d-3b662cd21f08
+		529 |     DependsOn: VirtUELoggingSubnet        
+		530 |     Properties:
+		531 |       ImageId: ami-d020f9af
+		532 |       InstanceType: t2.micro
+		533 |       KeyName: !Ref KeyName
+		534 |       NetworkInterfaces:
+		535 |           - DeviceIndex: "0"
+		536 |             PrivateIpAddress: "172.30.128.131"
+		537 |             SubnetId: !Ref VirtUELoggingSubnet
+		538 |       Tags:
+		539 |         - Key: Project
+		540 |           Value: Virtue
+		541 |         - Key: Name
+		542 |           Value: !Join 
+		543 |             - ''
+		544 |             - - VirtUE-
+		545 |               - !Ref NameSuffix
+		546 |               - '-apl-syslog'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/galahad-stack-jhu.yaml:362-381
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		362 |   ExcaliburServer:
+		363 |     Type: 'AWS::EC2::Instance'
+		364 |     Metadata:
+		365 |       Placeholder: Placeholder
+		366 |     Properties:
+		367 |       ImageId: ami-7aff1c07
+		368 |       InstanceType: t2.micro
+		369 |       KeyName: !Ref KeyName
+		370 |       SecurityGroupIds:
+		371 |         - !Ref VirtUEAdminSecGroup
+		372 |       SubnetId: !Ref VirtUEAdminSubnet
+		373 |       Tags:
+		374 |         - Key: Project
+		375 |           Value: Virtue
+		376 |         - Key: Name
+		377 |           Value: !Join
+		378 |             - ''
+		379 |             - - VirtUE-
+		380 |               - !Ref NameSuffix
+		381 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburElasticSearch
+	File: /tools/cloud/galahad-stack-jhu.yaml:382-401
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		382 |   ExcaliburElasticSearch:
+		383 |     Type: 'AWS::EC2::Instance'
+		384 |     Metadata:
+		385 |       Placeholder: Placeholder
+		386 |     Properties:
+		387 |       ImageId: ami-XXXXXX
+		388 |       InstanceType: t2.micro
+		389 |       KeyName: !Ref KeyName
+		390 |       SecurityGroupIds:
+		391 |         - !Ref VirtUELoggingSecGroup
+		392 |       SubnetId: !Ref VirtUELoggingSubnet
+		393 |       Tags:
+		394 |         - Key: Project
+		395 |           Value: Virtue
+		396 |         - Key: Name
+		397 |           Value: !Join
+		398 |             - ''
+		399 |             - - VirtUE-
+		400 |               - !Ref NameSuffix
+		401 |               - '-ElasticSearch'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburRethinkDB
+	File: /tools/cloud/galahad-stack-jhu.yaml:402-421
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		402 |   ExcaliburRethinkDB:
+		403 |     Type: 'AWS::EC2::Instance'
+		404 |     Metadata:
+		405 |       Placeholder: Placeholder
+		406 |     Properties:
+		407 |       ImageId: ami-XXXYYY
+		408 |       InstanceType: t2.micro
+		409 |       KeyName: !Ref KeyName
+		410 |       SecurityGroupIds:
+		411 |         - !Ref VirtUELoggingSecGroup
+		412 |       SubnetId: !Ref VirtUELoggingSubnet
+		413 |       Tags:
+		414 |         - Key: Project
+		415 |           Value: Virtue
+		416 |         - Key: Name
+		417 |           Value: !Join
+		418 |             - ''
+		419 |             - - VirtUE-
+		420 |               - !Ref NameSuffix
+		421 |               - '-RethinkDB'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.APLSyslog
+	File: /tools/cloud/galahad-stack-jhu.yaml:422-441
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		422 |   APLSyslog:
+		423 |     Type: 'AWS::EC2::Instance'
+		424 |     Metadata:
+		425 |       Placeholder: Placeholder
+		426 |     Properties:
+		427 |       ImageId: ami-d020f9af
+		428 |       InstanceType: t2.micro
+		429 |       KeyName: !Ref KeyName
+		430 |       SecurityGroupIds:
+		431 |         - !Ref VirtUELoggingSecGroup
+		432 |       SubnetId: !Ref VirtUELoggingSubnet
+		433 |       Tags:
+		434 |         - Key: Project
+		435 |           Value: Virtue
+		436 |         - Key: Name
+		437 |           Value: !Join
+		438 |             - ''
+		439 |             - - VirtUE-
+		440 |               - !Ref NameSuffix
+		441 |               - '-apl-syslog'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtuePuTTY
+	File: /tools/cloud/galahad-stack-jhu.yaml:442-461
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		442 |   VirtuePuTTY:
+		443 |     Type: 'AWS::EC2::Instance'
+		444 |     Metadata:
+		445 |       Placeholder: Placeholder
+		446 |     Properties:
+		447 |       ImageId: ami-XXXAAA
+		448 |       InstanceType: t2.micro
+		449 |       KeyName: !Ref KeyName
+		450 |       SecurityGroupIds:
+		451 |         - !Ref VirtUEUserSecGroup
+		452 |       SubnetId: !Ref VirtUEUserSubnet
+		453 |       Tags:
+		454 |         - Key: Project
+		455 |           Value: Virtue
+		456 |         - Key: Name
+		457 |           Value: !Join
+		458 |             - ''
+		459 |             - - VirtUE-
+		460 |               - !Ref NameSuffix
+		461 |               - 'putty'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:449-472
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		449 |   ExcaliburServer:
+		450 |     Type: 'AWS::EC2::Instance'
+		451 |     Metadata:
+		452 |       Placeholder: Placeholder
+		453 |       'AWS::CloudFormation::Designer':
+		454 |         id: 8b2f1290-e334-4658-a135-cc1c90490a95
+		455 |     DependsOn: VirtUEAdminSubnet
+		456 |     Properties:
+		457 |       ImageId: ami-2565bf5a
+		458 |       InstanceType: t2.micro
+		459 |       KeyName: !Ref KeyName
+		460 |       NetworkInterfaces:
+		461 |         - DeviceIndex: "0"
+		462 |           PrivateIpAddress: "172.30.1.44"
+		463 |           SubnetId: !Ref VirtUEAdminSubnet
+		464 |       Tags:
+		465 |         - Key: Project
+		466 |           Value: Virtue
+		467 |         - Key: Name
+		468 |           Value: !Join 
+		469 |             - ''
+		470 |             - - VirtUE-
+		471 |               - !Ref NameSuffix
+		472 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.LogExcaliburServer
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:473-494
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		473 |   LogExcaliburServer:
+		474 |     Type: 'AWS::EC2::Instance'
+		475 |     Metadata:
+		476 |       Placeholder: Placeholder
+		477 |     DependsOn: VirtUEAdminSubnet
+		478 |     Properties:
+		479 |       ImageId: ami-edd57092 # note that this is a custom BBN build of Excalibur w/ CLI
+		480 |       InstanceType: t2.micro
+		481 |       KeyName: !Ref KeyName
+		482 |       NetworkInterfaces:
+		483 |         - DeviceIndex: "0"
+		484 |           PrivateIpAddress: "172.30.128.128"
+		485 |           SubnetId: !Ref VirtUELoggingSubnet
+		486 |       Tags:
+		487 |         - Key: Project
+		488 |           Value: Virtue
+		489 |         - Key: Name
+		490 |           Value: !Join 
+		491 |             - ''
+		492 |             - - VirtUE-
+		493 |               - !Ref NameSuffix
+		494 |               - '-LogExcalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.CanvasInstance
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:495-511
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		495 |   CanvasInstance:
+		496 |     Type: 'AWS::EC2::Instance'
+		497 |     DependsOn: VirtUEUserSubnet
+		498 |     Properties:
+		499 |       ImageId: ami-b1459ece
+		500 |       InstanceType: t2.small
+		501 |       KeyName: !Ref KeyName
+		502 |       SubnetId: !Ref VirtUEUserSubnet
+		503 |       Tags:
+		504 |         - Key: Project
+		505 |           Value: Virtue
+		506 |         - Key: Name
+		507 |           Value: !Join 
+		508 |             - ''
+		509 |             - - VirtUE-
+		510 |               - !Ref NameSuffix
+		511 |               - '-Canvas'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAD
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:512-531
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		512 |   GalahadAD:
+		513 |     Type: 'AWS::EC2::Instance'
+		514 |     DependsOn: VirtUEAdminSubnet
+		515 |     Properties:
+		516 |       ImageId: ami-99dc07e6
+		517 |       InstanceType: t2.medium
+		518 |       KeyName: !Ref KeyName
+		519 |       NetworkInterfaces:
+		520 |         - DeviceIndex: "0"
+		521 |           PrivateIpAddress: "172.30.1.250"
+		522 |           SubnetId: !Ref VirtUEAdminSubnet
+		523 |       Tags:
+		524 |         - Key: Project
+		525 |           Value: Virtue
+		526 |         - Key: Name
+		527 |           Value: !Join 
+		528 |             - ''
+		529 |             - - VirtUE-
+		530 |               - !Ref NameSuffix
+		531 |               - '-AD'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAggregator
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:532-555
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		532 |   GalahadAggregator:
+		533 |     Type: 'AWS::EC2::Instance'
+		534 |     Metadata:
+		535 |       Placeholder: Placeholder
+		536 |       'AWS::CloudFormation::Designer':
+		537 |         id: 1c434563-0095-4e81-a6e3-dec53250469c
+		538 |     DependsOn: VirtUELoggingSubnet
+		539 |     Properties:
+		540 |       ImageId: ami-77d50e08
+		541 |       InstanceType: t2.large
+		542 |       KeyName: !Ref KeyName
+		543 |       NetworkInterfaces:
+		544 |         - DeviceIndex: "0"
+		545 |           PrivateIpAddress: "172.30.128.129"
+		546 |           SubnetId: !Ref VirtUELoggingSubnet      
+		547 |       Tags:
+		548 |         - Key: Project
+		549 |           Value: Virtue
+		550 |         - Key: Name
+		551 |           Value: !Join 
+		552 |             - ''
+		553 |             - - VirtUE-
+		554 |               - !Ref NameSuffix
+		555 |               - '-Aggregator'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadRethinkDB
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:565-588
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		565 |   GalahadRethinkDB:
+		566 |     Type: 'AWS::EC2::Instance'
+		567 |     Metadata:
+		568 |       Placeholder: Placeholder
+		569 |       'AWS::CloudFormation::Designer':
+		570 |         id: 2391e029-6d3b-4dc9-a37d-904afa122da4
+		571 |     DependsOn: VirtUELoggingSubnet        
+		572 |     Properties:
+		573 |       ImageId: ami-62538a1d
+		574 |       InstanceType: t2.medium
+		575 |       KeyName: !Ref KeyName
+		576 |       NetworkInterfaces:
+		577 |         - DeviceIndex: "0"
+		578 |           PrivateIpAddress: "172.30.128.130"
+		579 |           SubnetId: !Ref VirtUELoggingSubnet
+		580 |       Tags:
+		581 |         - Key: Project
+		582 |           Value: Virtue
+		583 |         - Key: Name
+		584 |           Value: !Join 
+		585 |             - ''
+		586 |             - - VirtUE-
+		587 |               - !Ref NameSuffix
+		588 |               - '-RethinkDB'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.APLSyslog
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:598-621
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		598 |   APLSyslog:
+		599 |     Type: 'AWS::EC2::Instance'
+		600 |     Metadata:
+		601 |       Placeholder: Placeholder
+		602 |       'AWS::CloudFormation::Designer':
+		603 |         id: c00ebe8a-862d-4090-910d-3b662cd21f08
+		604 |     DependsOn: VirtUELoggingSubnet        
+		605 |     Properties:
+		606 |       ImageId: ami-d020f9af
+		607 |       InstanceType: t2.small
+		608 |       KeyName: !Ref KeyName
+		609 |       NetworkInterfaces:
+		610 |           - DeviceIndex: "0"
+		611 |             PrivateIpAddress: "172.30.128.131"
+		612 |             SubnetId: !Ref VirtUELoggingSubnet
+		613 |       Tags:
+		614 |         - Key: Project
+		615 |           Value: Virtue
+		616 |         - Key: Name
+		617 |           Value: !Join 
+		618 |             - ''
+		619 |             - - VirtUE-
+		620 |               - !Ref NameSuffix
+		621 |               - '-apl-syslog'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueInternetConsumer
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:622-638
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		622 |   VirtueInternetConsumer:
+		623 |     Type: 'AWS::EC2::Instance'
+		624 |     Metadata:
+		625 |       Placeholder: Placeholder
+		626 |     DependsOn: VirtUEUserSubnet
+		627 |     Properties:
+		628 |       ImageId: ami-502d8c2f
+		629 |       InstanceType: t2.small
+		630 |       KeyName: !Ref KeyName
+		631 |       SubnetId: !Ref VirtUEUserSubnet
+		632 |       Tags:
+		633 |         - Key: Name
+		634 |           Value: !Join
+		635 |             - ''
+		636 |             - - VirtUE-
+		637 |               - !Ref NameSuffix
+		638 |               - '-unity-internet-user'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueRouterAdmin
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:639-655
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		639 |   VirtueRouterAdmin:
+		640 |     Type: 'AWS::EC2::Instance'
+		641 |     Metadata:
+		642 |       Placeholder: Placeholder
+		643 |     DependsOn: VirtUEUserSubnet
+		644 |     Properties:
+		645 |       ImageId: ami-9f2f8ee0
+		646 |       InstanceType: t2.small
+		647 |       KeyName: !Ref KeyName
+		648 |       SubnetId: !Ref VirtUEUserSubnet
+		649 |       Tags:
+		650 |         - Key: Name
+		651 |           Value: !Join
+		652 |             - ''
+		653 |             - - VirtUE-
+		654 |               - !Ref NameSuffix
+		655 |               - '-unity-router-admin'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueLinuxEmail
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:656-672
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		656 |   VirtueLinuxEmail:
+		657 |     Type: 'AWS::EC2::Instance'
+		658 |     Metadata:
+		659 |       Placeholder: Placeholder
+		660 |     DependsOn: VirtUEUserSubnet
+		661 |     Properties:
+		662 |       ImageId: ami-c32a8bbc
+		663 |       InstanceType: t2.small
+		664 |       KeyName: !Ref KeyName
+		665 |       SubnetId: !Ref VirtUEUserSubnet
+		666 |       Tags:
+		667 |         - Key: Name
+		668 |           Value: !Join
+		669 |             - ''
+		670 |             - - VirtUE-
+		671 |               - !Ref NameSuffix
+		672 |               - '-unity-linux-email'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtuePowerUser
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:673-689
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		673 |   VirtuePowerUser:
+		674 |     Type: 'AWS::EC2::Instance'
+		675 |     Metadata:
+		676 |       Placeholder: Placeholder
+		677 |     DependsOn: VirtUEUserSubnet
+		678 |     Properties:
+		679 |       ImageId: ami-b52f8eca
+		680 |       InstanceType: t2.small
+		681 |       KeyName: !Ref KeyName
+		682 |       SubnetId: !Ref VirtUEUserSubnet
+		683 |       Tags:
+		684 |         - Key: Name
+		685 |           Value: !Join
+		686 |             - ''
+		687 |             - - VirtUE-
+		688 |               - !Ref NameSuffix
+		689 |               - '-unity-poweruser'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueOfficeOutlook
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:690-706
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		690 |   VirtueOfficeOutlook:
+		691 |     Type: 'AWS::EC2::Instance'
+		692 |     Metadata:
+		693 |       Placeholder: Placeholder
+		694 |     DependsOn: VirtUEUserSubnet
+		695 |     Properties:
+		696 |       ImageId: ami-1334956c
+		697 |       InstanceType: t2.xlarge
+		698 |       KeyName: !Ref KeyName
+		699 |       SubnetId: !Ref VirtUEUserSubnet
+		700 |       Tags:
+		701 |         - Key: Name
+		702 |           Value: !Join
+		703 |             - ''
+		704 |             - - VirtUE-
+		705 |               - !Ref NameSuffix
+		706 |               - '-unity-outlook'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueOfficeEditor
+	File: /tools/cloud/virtue-stack-svc-disco.yaml:707-723
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		707 |   VirtueOfficeEditor:
+		708 |     Type: 'AWS::EC2::Instance'
+		709 |     Metadata:
+		710 |       Placeholder: Placeholder
+		711 |     DependsOn: VirtUEUserSubnet
+		712 |     Properties:
+		713 |       ImageId: ami-c52e8fba
+		714 |       InstanceType: t2.xlarge
+		715 |       KeyName: !Ref KeyName
+		716 |       SubnetId: !Ref VirtUEUserSubnet
+		717 |       Tags:
+		718 |         - Key: Name
+		719 |           Value: !Join
+		720 |             - ''
+		721 |             - - VirtUE-
+		722 |               - !Ref NameSuffix
+		723 |               - '-unity-office'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:431-454
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		431 |   ExcaliburServer:
+		432 |     Type: 'AWS::EC2::Instance'
+		433 |     Metadata:
+		434 |       Placeholder: Placeholder
+		435 |       'AWS::CloudFormation::Designer':
+		436 |         id: 8b2f1290-e334-4658-a135-cc1c90490a95
+		437 |     DependsOn: VirtUEAdminSubnet
+		438 |     Properties:
+		439 |       ImageId: ami-0762877f1b4728d8e
+		440 |       InstanceType: t2.micro
+		441 |       KeyName: !Ref KeyName
+		442 |       NetworkInterfaces:
+		443 |         - DeviceIndex: "0"
+		444 |           PrivateIpAddress: "172.30.1.44"
+		445 |           SubnetId: !Ref VirtUEAdminSubnet
+		446 |       Tags:
+		447 |         - Key: Project
+		448 |           Value: Virtue
+		449 |         - Key: Name
+		450 |           Value: !Join 
+		451 |             - ''
+		452 |             - - VirtUE-
+		453 |               - !Ref NameSuffix
+		454 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.LogExcaliburServer
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:455-476
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		455 |   LogExcaliburServer:
+		456 |     Type: 'AWS::EC2::Instance'
+		457 |     Metadata:
+		458 |       Placeholder: Placeholder
+		459 |     DependsOn: VirtUEAdminSubnet
+		460 |     Properties:
+		461 |       ImageId: ami-0a0733e45c74451d6 # note that this is a custom BBN build of Excalibur w/ CLI
+		462 |       InstanceType: t2.micro
+		463 |       KeyName: !Ref KeyName
+		464 |       NetworkInterfaces:
+		465 |         - DeviceIndex: "0"
+		466 |           PrivateIpAddress: "172.30.128.128"
+		467 |           SubnetId: !Ref VirtUELoggingSubnet
+		468 |       Tags:
+		469 |         - Key: Project
+		470 |           Value: Virtue
+		471 |         - Key: Name
+		472 |           Value: !Join 
+		473 |             - ''
+		474 |             - - VirtUE-
+		475 |               - !Ref NameSuffix
+		476 |               - '-LogExcalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.CanvasInstance
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:477-493
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		477 |   CanvasInstance:
+		478 |     Type: 'AWS::EC2::Instance'
+		479 |     DependsOn: VirtUEUserSubnet
+		480 |     Properties:
+		481 |       ImageId: ami-0abd33cde76960d90
+		482 |       InstanceType: t2.small
+		483 |       KeyName: !Ref KeyName
+		484 |       SubnetId: !Ref VirtUEUserSubnet
+		485 |       Tags:
+		486 |         - Key: Project
+		487 |           Value: Virtue
+		488 |         - Key: Name
+		489 |           Value: !Join 
+		490 |             - ''
+		491 |             - - VirtUE-
+		492 |               - !Ref NameSuffix
+		493 |               - '-Canvas'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAD
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:494-513
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		494 |   GalahadAD:
+		495 |     Type: 'AWS::EC2::Instance'
+		496 |     DependsOn: VirtUEAdminSubnet
+		497 |     Properties:
+		498 |       ImageId: ami-048511a9b0e0a9b61
+		499 |       InstanceType: t2.medium
+		500 |       KeyName: !Ref KeyName
+		501 |       NetworkInterfaces:
+		502 |         - DeviceIndex: "0"
+		503 |           PrivateIpAddress: "172.30.1.250"
+		504 |           SubnetId: !Ref VirtUEAdminSubnet
+		505 |       Tags:
+		506 |         - Key: Project
+		507 |           Value: Virtue
+		508 |         - Key: Name
+		509 |           Value: !Join 
+		510 |             - ''
+		511 |             - - VirtUE-
+		512 |               - !Ref NameSuffix
+		513 |               - '-AD'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAggregator
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:514-537
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		514 |   GalahadAggregator:
+		515 |     Type: 'AWS::EC2::Instance'
+		516 |     Metadata:
+		517 |       Placeholder: Placeholder
+		518 |       'AWS::CloudFormation::Designer':
+		519 |         id: 1c434563-0095-4e81-a6e3-dec53250469c
+		520 |     DependsOn: VirtUELoggingSubnet
+		521 |     Properties:
+		522 |       ImageId: ami-05f321f770c6ea359
+		523 |       InstanceType: t2.large
+		524 |       KeyName: !Ref KeyName
+		525 |       NetworkInterfaces:
+		526 |         - DeviceIndex: "0"
+		527 |           PrivateIpAddress: "172.30.128.129"
+		528 |           SubnetId: !Ref VirtUELoggingSubnet      
+		529 |       Tags:
+		530 |         - Key: Project
+		531 |           Value: Virtue
+		532 |         - Key: Name
+		533 |           Value: !Join 
+		534 |             - ''
+		535 |             - - VirtUE-
+		536 |               - !Ref NameSuffix
+		537 |               - '-Aggregator'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadRethinkDB
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:538-561
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		538 |   GalahadRethinkDB:
+		539 |     Type: 'AWS::EC2::Instance'
+		540 |     Metadata:
+		541 |       Placeholder: Placeholder
+		542 |       'AWS::CloudFormation::Designer':
+		543 |         id: 2391e029-6d3b-4dc9-a37d-904afa122da4
+		544 |     DependsOn: VirtUELoggingSubnet        
+		545 |     Properties:
+		546 |       ImageId: ami-04b887e2a2d0bdccd
+		547 |       InstanceType: t2.medium
+		548 |       KeyName: !Ref KeyName
+		549 |       NetworkInterfaces:
+		550 |         - DeviceIndex: "0"
+		551 |           PrivateIpAddress: "172.30.128.130"
+		552 |           SubnetId: !Ref VirtUELoggingSubnet
+		553 |       Tags:
+		554 |         - Key: Project
+		555 |           Value: Virtue
+		556 |         - Key: Name
+		557 |           Value: !Join 
+		558 |             - ''
+		559 |             - - VirtUE-
+		560 |               - !Ref NameSuffix
+		561 |               - '-RethinkDB'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.APLSyslog
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:562-585
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		562 |   APLSyslog:
+		563 |     Type: 'AWS::EC2::Instance'
+		564 |     Metadata:
+		565 |       Placeholder: Placeholder
+		566 |       'AWS::CloudFormation::Designer':
+		567 |         id: c00ebe8a-862d-4090-910d-3b662cd21f08
+		568 |     DependsOn: VirtUELoggingSubnet        
+		569 |     Properties:
+		570 |       ImageId: ami-0ed807fbaf869a4f5
+		571 |       InstanceType: t2.small
+		572 |       KeyName: !Ref KeyName
+		573 |       NetworkInterfaces:
+		574 |           - DeviceIndex: "0"
+		575 |             PrivateIpAddress: "172.30.128.131"
+		576 |             SubnetId: !Ref VirtUELoggingSubnet
+		577 |       Tags:
+		578 |         - Key: Project
+		579 |           Value: Virtue
+		580 |         - Key: Name
+		581 |           Value: !Join 
+		582 |             - ''
+		583 |             - - VirtUE-
+		584 |               - !Ref NameSuffix
+		585 |               - '-apl-syslog'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueInternetConsumer
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:586-602
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		586 |   VirtueInternetConsumer:
+		587 |     Type: 'AWS::EC2::Instance'
+		588 |     Metadata:
+		589 |       Placeholder: Placeholder
+		590 |     DependsOn: VirtUEUserSubnet
+		591 |     Properties:
+		592 |       ImageId: ami-0370b054006c55b26
+		593 |       InstanceType: t2.small
+		594 |       KeyName: !Ref KeyName
+		595 |       SubnetId: !Ref VirtUEUserSubnet
+		596 |       Tags:
+		597 |         - Key: Name
+		598 |           Value: !Join
+		599 |             - ''
+		600 |             - - VirtUE-
+		601 |               - !Ref NameSuffix
+		602 |               - '-unity-internet-user'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueRouterAdmin
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:603-619
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		603 |   VirtueRouterAdmin:
+		604 |     Type: 'AWS::EC2::Instance'
+		605 |     Metadata:
+		606 |       Placeholder: Placeholder
+		607 |     DependsOn: VirtUEUserSubnet
+		608 |     Properties:
+		609 |       ImageId: ami-0ebca5cb7de0a84cb
+		610 |       InstanceType: t2.small
+		611 |       KeyName: !Ref KeyName
+		612 |       SubnetId: !Ref VirtUEUserSubnet
+		613 |       Tags:
+		614 |         - Key: Name
+		615 |           Value: !Join
+		616 |             - ''
+		617 |             - - VirtUE-
+		618 |               - !Ref NameSuffix
+		619 |               - '-unity-router-admin'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueLinuxEmail
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:620-636
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		620 |   VirtueLinuxEmail:
+		621 |     Type: 'AWS::EC2::Instance'
+		622 |     Metadata:
+		623 |       Placeholder: Placeholder
+		624 |     DependsOn: VirtUEUserSubnet
+		625 |     Properties:
+		626 |       ImageId: ami-04809960e3e33bd5c
+		627 |       InstanceType: t2.small
+		628 |       KeyName: !Ref KeyName
+		629 |       SubnetId: !Ref VirtUEUserSubnet
+		630 |       Tags:
+		631 |         - Key: Name
+		632 |           Value: !Join
+		633 |             - ''
+		634 |             - - VirtUE-
+		635 |               - !Ref NameSuffix
+		636 |               - '-unity-linux-email'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtuePowerUser
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:637-653
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		637 |   VirtuePowerUser:
+		638 |     Type: 'AWS::EC2::Instance'
+		639 |     Metadata:
+		640 |       Placeholder: Placeholder
+		641 |     DependsOn: VirtUEUserSubnet
+		642 |     Properties:
+		643 |       ImageId: ami-003c8afdab514a5eb
+		644 |       InstanceType: t2.small
+		645 |       KeyName: !Ref KeyName
+		646 |       SubnetId: !Ref VirtUEUserSubnet
+		647 |       Tags:
+		648 |         - Key: Name
+		649 |           Value: !Join
+		650 |             - ''
+		651 |             - - VirtUE-
+		652 |               - !Ref NameSuffix
+		653 |               - '-unity-poweruser'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueOfficeOutlook
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:654-670
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		654 |   VirtueOfficeOutlook:
+		655 |     Type: 'AWS::EC2::Instance'
+		656 |     Metadata:
+		657 |       Placeholder: Placeholder
+		658 |     DependsOn: VirtUEUserSubnet
+		659 |     Properties:
+		660 |       ImageId: ami-0e762687cb0f6ed43
+		661 |       InstanceType: t2.xlarge
+		662 |       KeyName: !Ref KeyName
+		663 |       SubnetId: !Ref VirtUEUserSubnet
+		664 |       Tags:
+		665 |         - Key: Name
+		666 |           Value: !Join
+		667 |             - ''
+		668 |             - - VirtUE-
+		669 |               - !Ref NameSuffix
+		670 |               - '-unity-outlook'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtueOfficeEditor
+	File: /tools/cloud/virtue-stack-te-20180415.yaml:671-687
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		671 |   VirtueOfficeEditor:
+		672 |     Type: 'AWS::EC2::Instance'
+		673 |     Metadata:
+		674 |       Placeholder: Placeholder
+		675 |     DependsOn: VirtUEUserSubnet
+		676 |     Properties:
+		677 |       ImageId: ami-0c444b6c31279a348
+		678 |       InstanceType: t2.xlarge
+		679 |       KeyName: !Ref KeyName
+		680 |       SubnetId: !Ref VirtUEUserSubnet
+		681 |       Tags:
+		682 |         - Key: Name
+		683 |           Value: !Join
+		684 |             - ''
+		685 |             - - VirtUE-
+		686 |               - !Ref NameSuffix
+		687 |               - '-unity-office'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/galahadStack.template.yaml:362-382
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		362 |   ExcaliburServer:
+		363 |     Type: 'AWS::EC2::Instance'
+		364 |     Metadata:
+		365 |       Placeholder: Placeholder
+		366 |     Properties:
+		367 |       IamInstanceProfile: Virtue-Tester
+		368 |       ImageId: ami-7aff1c07
+		369 |       InstanceType: t2.micro
+		370 |       KeyName: !Ref KeyName
+		371 |       SecurityGroupIds:
+		372 |         - !Ref VirtUEAdminSecGroup
+		373 |       SubnetId: !Ref VirtUEAdminSubnet
+		374 |       Tags:
+		375 |         - Key: Project
+		376 |           Value: Virtue
+		377 |         - Key: Name
+		378 |           Value: !Join
+		379 |             - ''
+		380 |             - - VirtUE-
+		381 |               - !Ref NameSuffix
+		382 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /tools/cloud/galahadStackLogging-jhu.template.yaml:431-454
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		431 |   ExcaliburServer:
+		432 |     Type: 'AWS::EC2::Instance'
+		433 |     Metadata:
+		434 |       Placeholder: Placeholder
+		435 |       'AWS::CloudFormation::Designer':
+		436 |         id: 8b2f1290-e334-4658-a135-cc1c90490a95
+		437 |     DependsOn: VirtUEAdminSubnet
+		438 |     Properties:
+		439 |       ImageId: ami-7aff1c07    ## IS THIS RIGHT???
+		440 |       InstanceType: t2.micro
+		441 |       KeyName: !Ref KeyName
+		442 |       NetworkInterfaces:
+		443 |         - DeviceIndex: "0"
+		444 |           PrivateIpAddress: "172.30.128.128"
+		445 |           SubnetId: !Ref VirtUELoggingSubnet
+		446 |       Tags:
+		447 |         - Key: Project
+		448 |           Value: Virtue
+		449 |         - Key: Name
+		450 |           Value: !Join 
+		451 |             - ''
+		452 |             - - VirtUE-
+		453 |               - !Ref NameSuffix
+		454 |               - '-Excalibur'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadElasticSearch
+	File: /tools/cloud/galahadStackLogging-jhu.template.yaml:455-478
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		455 |   GalahadElasticSearch:
+		456 |     Type: 'AWS::EC2::Instance'
+		457 |     Metadata:
+		458 |       Placeholder: Placeholder
+		459 |       'AWS::CloudFormation::Designer':
+		460 |         id: 1c434563-0095-4e81-a6e3-dec53250469c
+		461 |     DependsOn: VirtUELoggingSubnet
+		462 |     Properties:
+		463 |       ImageId: ami-c85188b7
+		464 |       InstanceType: t2.micro
+		465 |       KeyName: !Ref KeyName
+		466 |       NetworkInterfaces:
+		467 |         - DeviceIndex: "0"
+		468 |           PrivateIpAddress: "172.30.128.129"
+		469 |           SubnetId: !Ref VirtUELoggingSubnet      
+		470 |       Tags:
+		471 |         - Key: Project
+		472 |           Value: Virtue
+		473 |         - Key: Name
+		474 |           Value: !Join 
+		475 |             - ''
+		476 |             - - VirtUE-
+		477 |               - !Ref NameSuffix
+		478 |               - '-ElasticSearch'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadRethinkDB
+	File: /tools/cloud/galahadStackLogging-jhu.template.yaml:479-502
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		479 |   GalahadRethinkDB:
+		480 |     Type: 'AWS::EC2::Instance'
+		481 |     Metadata:
+		482 |       Placeholder: Placeholder
+		483 |       'AWS::CloudFormation::Designer':
+		484 |         id: 2391e029-6d3b-4dc9-a37d-904afa122da4
+		485 |     DependsOn: VirtUELoggingSubnet        
+		486 |     Properties:
+		487 |       ImageId: ami-62538a1d
+		488 |       InstanceType: t2.micro
+		489 |       KeyName: !Ref KeyName
+		490 |       NetworkInterfaces:
+		491 |         - DeviceIndex: "0"
+		492 |           PrivateIpAddress: "172.30.128.130"
+		493 |           SubnetId: !Ref VirtUELoggingSubnet
+		494 |       Tags:
+		495 |         - Key: Project
+		496 |           Value: Virtue
+		497 |         - Key: Name
+		498 |           Value: !Join 
+		499 |             - ''
+		500 |             - - VirtUE-
+		501 |               - !Ref NameSuffix
+		502 |               - '-RethinkDB'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.APLSyslog
+	File: /tools/cloud/galahadStackLogging-jhu.template.yaml:503-526
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		503 |   APLSyslog:
+		504 |     Type: 'AWS::EC2::Instance'
+		505 |     Metadata:
+		506 |       Placeholder: Placeholder
+		507 |       'AWS::CloudFormation::Designer':
+		508 |         id: c00ebe8a-862d-4090-910d-3b662cd21f08
+		509 |     DependsOn: VirtUELoggingSubnet        
+		510 |     Properties:
+		511 |       ImageId: ami-d020f9af
+		512 |       InstanceType: t2.micro
+		513 |       KeyName: !Ref KeyName
+		514 |       NetworkInterfaces:
+		515 |           - DeviceIndex: "0"
+		516 |             PrivateIpAddress: "172.30.128.131"
+		517 |             SubnetId: !Ref VirtUELoggingSubnet
+		518 |       Tags:
+		519 |         - Key: Project
+		520 |           Value: Virtue
+		521 |         - Key: Name
+		522 |           Value: !Join 
+		523 |             - ''
+		524 |             - - VirtUE-
+		525 |               - !Ref NameSuffix
+		526 |               - '-apl-syslog'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.DeployServer
+	File: /deploy/setup/galahad-vpc-stack.yaml:553-579
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		553 |   DeployServer:
+		554 |     Type: 'AWS::EC2::Instance'
+		555 |     Properties:
+		556 |       ImageId: ami-0f9cf087c1f27d9b1
+		557 |       InstanceType: t3.micro
+		558 |       KeyName: !Ref FarSideKeyPair
+		559 |       BlockDeviceMappings:
+		560 |         - DeviceName: "/dev/sda1"
+		561 |           Ebs:
+		562 |             DeleteOnTermination: "true"
+		563 |       NetworkInterfaces:
+		564 |         - DeviceIndex: '0'
+		565 |           GroupSet:
+		566 |             - !Ref DeveloperSecGroup
+		567 |             - !GetAtt VirtUELog4VPC.DefaultSecurityGroup
+		568 |           SubnetId: !Ref VirtUELog4AdminSubnet
+		569 |       Tags:
+		570 |         - Key: Project
+		571 |           Value: Virtue
+		572 |         - Key: Name
+		573 |           Value: !Join
+		574 |             - ''
+		575 |             - - VirtUE-
+		576 |               - !Ref NameSuffix
+		577 |               - '-Deploy'
+		578 |         - Key: Dependency
+		579 |           Value: !Ref VirtUELog4AdminSubnet
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ExcaliburServer
+	File: /deploy/setup/galahad-stack.yaml:187-243
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.CanvasInstance
+	File: /deploy/setup/galahad-stack.yaml:244-329
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAD
+	File: /deploy/setup/galahad-stack.yaml:330-353
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		330 |   GalahadAD:
+		331 |     Type: 'AWS::EC2::Instance'
+		332 |     Properties:
+		333 |       ImageId: ami-06768f803661facc2
+		334 |       InstanceType: t3.medium
+		335 |       KeyName: !Ref KeyName
+		336 |       BlockDeviceMappings:
+		337 |         - DeviceName: "/dev/sda1"
+		338 |           Ebs:
+		339 |             DeleteOnTermination: "true"
+		340 |       NetworkInterfaces:
+		341 |         - DeviceIndex: '0'
+		342 |           PrivateIpAddress: 172.30.1.250
+		343 |           SubnetId:
+		344 |             "Fn::ImportValue": !Sub "${ImportStackName}--ADMIN-SUBNETID"
+		345 |       Tags:
+		346 |         - Key: Project
+		347 |           Value: Virtue
+		348 |         - Key: Name
+		349 |           Value: !Join
+		350 |             - ''
+		351 |             - - VirtUE-
+		352 |               - !Ref NameSuffix
+		353 |               - '-AD'
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.RethinkDB
+	File: /deploy/setup/galahad-stack.yaml:383-408
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		383 |   RethinkDB:
+		384 |     Type: 'AWS::EC2::Instance'
+		385 |     Properties:
+		386 |       ImageId: ami-0f9cf087c1f27d9b1
+		387 |       InstanceType: t3.medium
+		388 |       KeyName: !Ref KeyName
+		389 |       BlockDeviceMappings:
+		390 |         - DeviceName: "/dev/sda1"
+		391 |           Ebs:
+		392 |             DeleteOnTermination: "true"
+		393 |       NetworkInterfaces:
+		394 |         - DeviceIndex: '0'
+		395 |           PrivateIpAddress: 172.30.1.45
+		396 |           SubnetId:
+		397 |             "Fn::ImportValue": !Sub "${ImportStackName}--ADMIN-SUBNETID"
+		398 |       Tags:
+		399 |         - Key: Project
+		400 |           Value: Virtue
+		401 |         - Key: Name
+		402 |           Value: !Join
+		403 |             - ''
+		404 |             - - VirtUE-
+		405 |               - !Ref NameSuffix
+		406 |               - '-RethinkDB'
+		407 |     DependsOn:
+		408 |       - VirtUEValorEFSTarget
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.GalahadAggregator
+	File: /deploy/setup/galahad-stack.yaml:409-475
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.ValorRouter
+	File: /deploy/setup/galahad-stack.yaml:493-541
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		493 |   ValorRouter:
+		494 |     Type: 'AWS::EC2::Instance'
+		495 |     Properties:
+		496 |       ImageId: ami-0f9cf087c1f27d9b1
+		497 |       InstanceType: t3.medium
+		498 |       KeyName: !Ref KeyName
+		499 |       NetworkInterfaces:
+		500 |         - DeviceIndex: '0'
+		501 |           NetworkInterfaceId: !Ref ValorRouterENI
+		502 |       UserData:
+		503 |         Fn::Base64: !Sub |
+		504 |           #!/bin/bash -xe
+		505 | 
+		506 |           # Install Packages required for AWS EFS mount helper
+		507 |           apt-get update
+		508 |           apt-get -y install binutils
+		509 | 
+		510 |           # Install the AWS EFS mount helper
+		511 |           git clone https://github.com/aws/efs-utils
+		512 |           cd efs-utils/
+		513 |           ./build-deb.sh
+		514 |           apt-get -y install ./build/amazon-efs-utils*deb
+		515 | 
+		516 |           # Create the base mount directory
+		517 |           mkdir -p /mnt/efs
+		518 | 
+		519 |           # Mount the EFS file system
+		520 |           echo "${VirtUEValorEFS}:/ /mnt/efs efs defaults,_netdev 0 0" >> /etc/fstab
+		521 |           mount -a
+		522 | 
+		523 |           # Install System packages required for the Router
+		524 |           apt-get -y install python-pip openvswitch-common openvswitch-switch bridge-utils
+		525 | 
+		526 |           # Install pip packages
+		527 |           pip install rethinkdb==2.3.0.post6
+		528 |           pip install boto
+		529 |       Tags:
+		530 |         - Key: Project
+		531 |           Value: Virtue
+		532 |         - Key: Name
+		533 |           Value: !Join
+		534 |             - ''
+		535 |             - - VirtUE-
+		536 |               - !Ref NameSuffix
+		537 |               - '-ValorRouter'
+		538 |     DependsOn:
+		539 |       - ValorRouterENI
+		540 |       - VirtUEValorEFSTarget
+		541 |       - RethinkDB
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.XenPVMBuilder
+	File: /deploy/setup/galahad-stack.yaml:542-592
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+
+No errors

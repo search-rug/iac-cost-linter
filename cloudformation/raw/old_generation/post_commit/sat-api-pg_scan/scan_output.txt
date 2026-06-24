@@ -1,0 +1,60 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 2, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.DB
+	File: /deployment/cloudformation.yaml:234-248
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		234 |   DB:
+		235 |     Type: AWS::RDS::DBInstance
+		236 |     DependsOn: GatewayAttachement
+		237 |     Properties:
+		238 |       DBName: !Sub '${DBName}'
+		239 |       DBSubnetGroupName: !Ref 'DBSubnetGroup'
+		240 |       MasterUsername: !Ref 'DBSuperUser'
+		241 |       MasterUserPassword: !Ref 'DBSuperPassword'
+		242 |       AllocatedStorage: '5'
+		243 |       DBInstanceClass: db.t3.small
+		244 |       Engine: Postgres
+		245 |       EngineVersion: '11'
+		246 |       PubliclyAccessible: true
+		247 |       VPCSecurityGroups:
+		248 |         - !Ref ECSSecurityGroup
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.ContainerInstances
+	File: /deployment/cloudformation.yaml:378-391
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		378 |   ContainerInstances:
+		379 |     Type: AWS::AutoScaling::LaunchConfiguration
+		380 |     Properties:
+		381 |       ImageId: !Ref 'ECSAMI'
+		382 |       SecurityGroups: [!Ref 'ECSSecurityGroup']
+		383 |       InstanceType: !Ref 'InstanceType'
+		384 |       IamInstanceProfile: !Ref 'EC2InstanceProfile'
+		385 |       UserData:
+		386 |         Fn::Base64: !Sub |
+		387 |           #!/bin/bash -xe
+		388 |           echo ECS_CLUSTER=${ECSCluster} >> /etc/ecs/ecs.config
+		389 |           yum install -y aws-cfn-bootstrap
+		390 |           /opt/aws/bin/cfn-signal -e $? --stack ${AWS::StackName} \
+		391 |           --resource ECSAutoScalingGroup --region ${AWS::Region}
+
+
+No errors

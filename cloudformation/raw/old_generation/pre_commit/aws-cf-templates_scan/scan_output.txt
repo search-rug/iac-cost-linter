@@ -1,0 +1,134 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 14, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfiguration
+	File: /ecs/cluster.yaml:439-816
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.NATLaunchConfiguration
+	File: /vpc/vpc-nat-instance.yaml:243-472
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfiguration
+	File: /vpc/vpc-ssh-bastion.yaml:173-389
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtualMachine
+	File: /ec2/ec2-auto-recovery.yaml:202-423
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfiguration
+	File: /security/auth-proxy-ha-github-orga.yaml:340-712
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.DatabaseA
+	File: /wordpress/wordpress-ha-aurora.yaml:317-324
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		317 |   DatabaseA:
+		318 |     DeletionPolicy: Delete # TODO workaround for https://stackoverflow.com/questions/45117089/deletionpolicysnapshot-cannot-be-specified-for-a-cluster-instance-use-deletion
+		319 |     Type: 'AWS::RDS::DBInstance'
+		320 |     Properties:
+		321 |       DBClusterIdentifier: !Ref DatabaseCluster
+		322 |       DBInstanceClass: !Ref DBServerInstanceType
+		323 |       Engine: aurora
+		324 |       DBSubnetGroupName: !Ref DBSubnetGroup
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.DatabaseB
+	File: /wordpress/wordpress-ha-aurora.yaml:325-332
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		325 |   DatabaseB:
+		326 |     DeletionPolicy: Delete # TODO workaround for https://stackoverflow.com/questions/45117089/deletionpolicysnapshot-cannot-be-specified-for-a-cluster-instance-use-deletion
+		327 |     Type: 'AWS::RDS::DBInstance'
+		328 |     Properties:
+		329 |       DBClusterIdentifier: !Ref DatabaseCluster
+		330 |       DBInstanceClass: !Ref DBServerInstanceType
+		331 |       Engine: aurora
+		332 |       DBSubnetGroupName: !Ref DBSubnetGroup
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfiguration
+	File: /wordpress/wordpress-ha-aurora.yaml:386-648
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.Database
+	File: /wordpress/wordpress-ha.yaml:290-304
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		290 |   Database:
+		291 |     Type: 'AWS::RDS::DBInstance'
+		292 |     Properties:
+		293 |       AllocatedStorage: 5
+		294 |       BackupRetentionPeriod: !Ref DBBackupRetentionPeriod
+		295 |       DBInstanceClass: !Ref DBServerInstanceType
+		296 |       DBName: wordpress
+		297 |       Engine: MySQL
+		298 |       MasterUsername: wordpress
+		299 |       MasterUserPassword: wordpress
+		300 |       VPCSecurityGroups:
+		301 |       - !Ref DatabaseSecurityGroup
+		302 |       DBSubnetGroupName: !Ref DBSubnetGroup
+		303 |       MultiAZ: true
+		304 |       StorageType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.LaunchConfiguration
+	File: /wordpress/wordpress-ha.yaml:358-619
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.MasterLC
+	File: /jenkins/jenkins2-ha.yaml:402-726
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.MasterLC
+	File: /jenkins/jenkins2-ha-agents.yaml:496-997
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.AgentLC
+	File: /jenkins/jenkins2-ha-agents.yaml:1168-1610
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::DataPipeline::Pipeline.DataPipeline
+	File: /operations/backup-dynamodb.yaml:78-176
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+
+No errors

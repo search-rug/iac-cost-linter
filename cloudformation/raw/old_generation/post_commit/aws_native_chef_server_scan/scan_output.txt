@@ -1,0 +1,77 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 5, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.DBPostgres
+	File: /chef_rds.yaml:86-113
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		86  |   DBPostgres:
+		87  |     Type: AWS::RDS::DBInstance
+		88  |     DeletionPolicy: "Snapshot"
+		89  |     Properties:
+		90  |       DBName: chef
+		91  |       AllocatedStorage: !Ref DBAllocatedStorage
+		92  |       Iops: !If [UsePiopsStorage, !Ref DBIops, 0]
+		93  |       MasterUsername: chefadmin
+		94  |       MasterUserPassword: !Ref DBPassword
+		95  |       DBInstanceClass: !Ref DBInstanceClass
+		96  |       StorageType: !Ref DBStorageType
+		97  |       MultiAZ: true
+		98  |       Engine: postgres
+		99  |       EngineVersion: 9.6.12
+		100 |       AllowMajorVersionUpgrade: true
+		101 |       AutoMinorVersionUpgrade: true
+		102 |       BackupRetentionPeriod: !Ref BackupDaystoKeep
+		103 |       DBSubnetGroupName: !Ref DBSubnetGroup
+		104 |       VPCSecurityGroups:
+		105 |         - !Ref DBSecurityGroup
+		106 |       PubliclyAccessible: false
+		107 |       Tags:
+		108 |         - Key: Name
+		109 |           Value: !Sub ${AWS::StackName}-pgdb
+		110 |         - Key: X-Dept
+		111 |           Value: !Ref ContactDept
+		112 |         - Key: X-Contact
+		113 |           Value: !Ref ContactEmail
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.ServerLaunchConfig
+	File: /chef_server_ha.yaml:405-691
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.SupermarketServer
+	File: /supermarket.yaml:169-327
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.AutomateServer
+	File: /automate.yaml:162-393
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.ServerLaunchConfig
+	File: /boneyard/supermarket_ha.yaml:431-585
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		Code lines for this resource are too many. Please use IDE of your choice to review the file.
+
+No errors

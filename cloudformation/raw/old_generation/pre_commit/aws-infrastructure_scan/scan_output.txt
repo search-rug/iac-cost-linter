@@ -1,0 +1,219 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 7, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.VirtualUsers
+	File: /src/main/resources/aws/virtual-users.yaml:13-32
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		13 |   VirtualUsers:
+		14 |     Type: AWS::EC2::Instance
+		15 |     Properties:
+		16 |       InstanceType: c4.8xlarge
+		17 |       SecurityGroupIds:
+		18 |         - Ref: SshSecurityGroup
+		19 |       KeyName:
+		20 |         Ref: KeyName
+		21 |       ImageId: !Ref Ami
+		22 |       Tags:
+		23 |         -
+		24 |           Key: jpt-virtual-users
+		25 |           Value: true
+		26 |       IamInstanceProfile: !Ref InstanceProfile
+		27 |       BlockDeviceMappings:
+		28 |         -
+		29 |           DeviceName: /dev/sda1
+		30 |           Ebs:
+		31 |             VolumeSize: 30
+		32 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.Database
+	File: /src/main/resources/aws/single-node.yaml:13-33
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		13 |   Database:
+		14 |     Type: AWS::EC2::Instance
+		15 |     Properties:
+		16 |       InstanceType: m4.xlarge
+		17 |       SecurityGroupIds:
+		18 |         - Ref: SshSecurityGroup
+		19 |         - Ref: MySqlSecurityGroup
+		20 |       KeyName:
+		21 |         Ref: KeyName
+		22 |       ImageId: !Ref Ami
+		23 |       Tags:
+		24 |         -
+		25 |           Key: jpt-database
+		26 |           Value: true
+		27 |       IamInstanceProfile: !Ref InstanceProfile
+		28 |       BlockDeviceMappings:
+		29 |         -
+		30 |           DeviceName: /dev/sda1
+		31 |           Ebs:
+		32 |             VolumeSize: 100
+		33 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.JIRA
+	File: /src/main/resources/aws/single-node.yaml:34-54
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		34 |   JIRA:
+		35 |     Type: AWS::EC2::Instance
+		36 |     Properties:
+		37 |       InstanceType: c4.8xlarge
+		38 |       SecurityGroupIds:
+		39 |         - Ref: SshSecurityGroup
+		40 |         - Ref: TomcatSecurityGroup
+		41 |       KeyName:
+		42 |         Ref: KeyName
+		43 |       ImageId: !Ref Ami
+		44 |       Tags:
+		45 |         -
+		46 |           Key: jpt-jira
+		47 |           Value: true
+		48 |       IamInstanceProfile: !Ref InstanceProfile
+		49 |       BlockDeviceMappings:
+		50 |         -
+		51 |           DeviceName: /dev/sda1
+		52 |           Ebs:
+		53 |             VolumeSize: 200
+		54 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.jira1
+	File: /src/main/resources/aws/2-nodes-dc.yaml:61-85
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		61 |   jira1:
+		62 |     Type: AWS::EC2::Instance
+		63 |     Properties:
+		64 |       SecurityGroupIds:
+		65 |         - Ref: SshSecurityGroup
+		66 |         - Ref: RmiSecurityGroup
+		67 |         - Ref: TomcatSecurityGroup
+		68 |         - Ref: SubnetSecurityGroup
+		69 |       InstanceType: c4.8xlarge
+		70 |       SubnetId:
+		71 |         Ref: Subnet
+		72 |       KeyName:
+		73 |         Ref: KeyName
+		74 |       ImageId: !Ref Ami
+		75 |       Tags:
+		76 |         -
+		77 |           Key: jpt-jira
+		78 |           Value: true
+		79 |       IamInstanceProfile: !Ref InstanceProfile
+		80 |       BlockDeviceMappings:
+		81 |         -
+		82 |           DeviceName: /dev/sda1
+		83 |           Ebs:
+		84 |             VolumeSize: 100
+		85 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.jira2
+	File: /src/main/resources/aws/2-nodes-dc.yaml:86-110
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		86  |   jira2:
+		87  |     Type: AWS::EC2::Instance
+		88  |     Properties:
+		89  |       SecurityGroupIds:
+		90  |         - Ref: SshSecurityGroup
+		91  |         - Ref: RmiSecurityGroup
+		92  |         - Ref: TomcatSecurityGroup
+		93  |         - Ref: SubnetSecurityGroup
+		94  |       InstanceType: c4.8xlarge
+		95  |       SubnetId:
+		96  |         Ref: Subnet
+		97  |       KeyName:
+		98  |         Ref: KeyName
+		99  |       ImageId: !Ref Ami
+		100 |       Tags:
+		101 |         -
+		102 |           Key: jpt-jira
+		103 |           Value: true
+		104 |       IamInstanceProfile: !Ref InstanceProfile
+		105 |       BlockDeviceMappings:
+		106 |         -
+		107 |           DeviceName: /dev/sda1
+		108 |           Ebs:
+		109 |             VolumeSize: 100
+		110 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.SharedHome
+	File: /src/main/resources/aws/2-nodes-dc.yaml:111-133
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		111 |   SharedHome:
+		112 |     Type: AWS::EC2::Instance
+		113 |     Properties:
+		114 |       SecurityGroupIds:
+		115 |       - Ref: SshSecurityGroup
+		116 |       - Ref: SubnetSecurityGroup
+		117 |       InstanceType: c4.8xlarge
+		118 |       SubnetId:
+		119 |         Ref: Subnet
+		120 |       KeyName:
+		121 |         Ref: KeyName
+		122 |       ImageId: !Ref Ami
+		123 |       Tags:
+		124 |         -
+		125 |           Key: jpt-shared-home
+		126 |           Value: true
+		127 |       IamInstanceProfile: !Ref InstanceProfile
+		128 |       BlockDeviceMappings:
+		129 |         -
+		130 |           DeviceName: /dev/sda1
+		131 |           Ebs:
+		132 |             VolumeSize: 100
+		133 |             VolumeType: gp2
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.Database
+	File: /src/main/resources/aws/2-nodes-dc.yaml:134-156
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		134 |   Database:
+		135 |     Type: AWS::EC2::Instance
+		136 |     Properties:
+		137 |       InstanceType: c4.xlarge
+		138 |       SubnetId:
+		139 |         Ref: Subnet
+		140 |       SecurityGroupIds:
+		141 |         - Ref: SshSecurityGroup
+		142 |         - Ref: MySqlSecurityGroup
+		143 |       KeyName:
+		144 |         Ref: KeyName
+		145 |       ImageId: !Ref Ami
+		146 |       Tags:
+		147 |         -
+		148 |           Key: jpt-database
+		149 |           Value: true
+		150 |       IamInstanceProfile: !Ref InstanceProfile
+		151 |       BlockDeviceMappings:
+		152 |         -
+		153 |           DeviceName: /dev/sda1
+		154 |           Ebs:
+		155 |             VolumeSize: 100
+		156 |             VolumeType: gp2
+
+
+No errors

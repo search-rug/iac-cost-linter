@@ -1,0 +1,56 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::EC2::Instance.BITARAEC2Instance
+	File: /dynamodb-cf-template.yaml:722-752
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		722 |   BITARAEC2Instance:
+		723 |     Type: "AWS::EC2::Instance"
+		724 |     Properties:
+		725 |       UserData:
+		726 |         Fn::Base64: |
+		727 |           #!/bin/bash
+		728 |           cd ~/
+		729 |           yum update -y && yum install -y python3-pip && yum install -y git
+		730 |           amazon-linux-extras install -y python3.8
+		731 |           git clone https://github.com/nasa-petal/discord_bot.git
+		732 |           cd discord_bot
+		733 |           cat > .env <<EOF
+		734 |           OPENAI_API_KEY = xxx
+		735 |           DISCORD_TOKEN = xxx
+		736 |           EOF
+		737 |           python3.8 -m pip install -r requirements.txt
+		738 |           screen -S discord
+		739 |           python3.8 bot.py
+		740 |           screen -d discord
+		741 |       ImageId: !Ref BaseImage #"ami-08333bccc35d71140" # Amazon Linux 2023 AMI Free tier eligible
+		742 |       InstanceType: t2.micro
+		743 |       SubnetId: !Ref EC2SubnetId
+		744 |       SecurityGroupIds: [!Ref 'SSHSecurityGroup']
+		745 |       Tags:
+		746 |         -
+		747 |           Key: Name
+		748 |           Value: BITARA
+		749 |       BlockDeviceMappings: 
+		750 |       - DeviceName: "/dev/xvda"
+		751 |         Ebs: 
+		752 |           DeleteOnTermination: "true"
+
+
+No errors

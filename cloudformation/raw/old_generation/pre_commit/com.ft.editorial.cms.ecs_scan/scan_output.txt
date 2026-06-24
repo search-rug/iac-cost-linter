@@ -1,0 +1,69 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::AutoScaling::LaunchConfiguration.EcsInstanceLc
+	File: /cloudformation/ecs-cluster/ecs-cluster.yaml:122-165
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		122 |   EcsInstanceLc:
+		123 |     Type: AWS::AutoScaling::LaunchConfiguration
+		124 |     Properties:
+		125 |       ImageId: !Ref EcsAmiId
+		126 |       InstanceType: !Select [ 0, !Ref EcsInstanceType ]
+		127 |       AssociatePublicIpAddress: !FindInMap [PublicIPMap, !Ref SubnetType, bool]
+		128 |       IamInstanceProfile: !Ref IamRoleInstanceProfile
+		129 |       KeyName: !Ref KeyName
+		130 |       SecurityGroups:
+		131 |         - !FindInMap [SecurityGroupMap, Ids, default]
+		132 |         - !FindInMap [SecurityGroupMap, Ids, resources]
+		133 |       BlockDeviceMappings:
+		134 |         - DeviceName: "/dev/xvda"
+		135 |           Ebs:
+		136 |             VolumeType: "gp2"
+		137 |             DeleteOnTermination: "true"
+		138 |             VolumeSize: "10"
+		139 |       UserData:
+		140 |         Fn::Base64: !Sub |
+		141 |          #!/bin/bash
+		142 |          echo ECS_CLUSTER=${AWS::StackName} >> /etc/ecs/ecs.config
+		143 |          export PATH=/usr/local/bin:$PATH
+		144 |          yum -y install jq nfs-utils autofs tcpdump cifs-utils lsof python27-pip rsync
+		145 |          pip install --upgrade awscli credstash
+		146 |          aws configure set default.region ${AWS::Region}
+		147 |          # HACK: Install package that provides setfacl
+		148 |          yum -y install acl nmap-ncat telnet
+		149 |          # Get bootstrap.sh
+		150 |          aws s3 cp s3://ft-ce-repository/amazon-ftbase/releases/bootstrap.sh .
+		151 |          # HACK: get ansible 2.6 due to ft-base not happy with 2.7+
+		152 |          sed -i 's/ansible --upgrade/ansible==2.6/g' bootstrap.sh
+		153 |          # HACK: bootstrap.sh assumes aws executable living in /usr/bin but it's not, let's symlink it
+		154 |          ln -s $(which aws) /usr/bin/aws
+		155 |          # HACK: bootstrap.sh expects boto package to be installed, let's install it
+		156 |          pip install --upgrade boto
+		157 |          # Ready to run bootstrap.sh
+		158 |          chmod 755 ./bootstrap.sh && ./bootstrap.sh -s ${Sudo} -e ${TagEnvironment}
+		159 |          # Upgrade latest packages
+		160 |          yum upgrade -y
+		161 |          # CMS ECS customisation
+		162 |          aws s3 cp s3://cms-tech-s3/ECS-bootstrap/cms-ecs-bootstrap.sh ./
+		163 |          chmod 755 ./cms-ecs-bootstrap.sh && ./cms-ecs-bootstrap.sh ${TagEnvironment}
+		164 |          # Bounce Instance
+		165 |          init 6
+
+
+No errors

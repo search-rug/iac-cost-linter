@@ -1,0 +1,41 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0, Parsing errors: 1
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::SageMaker::NotebookInstance.NotebookInstance
+	File: /aws/cloudformation-templates/base/notebook.yaml:36-49
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		36 |   NotebookInstance:
+		37 |     Type: AWS::SageMaker::NotebookInstance
+		38 |     Properties:
+		39 |       NotebookInstanceName: !Sub ${Uid}
+		40 |       InstanceType: "ml.t2.medium"
+		41 |       RoleArn: !GetAtt ExecutionRole.Arn
+		42 |       SubnetId: !Ref Subnet1
+		43 |       SecurityGroupIds:
+		44 |         - !Ref SecurityGroup
+		45 |       DefaultCodeRepository: !Ref DefaultCodeRepository
+		46 |       Tags:
+		47 |         -
+		48 |           Key: "Uid"
+		49 |           Value: !Ref Uid
+
+Error parsing file /home/alex/uni/intern/repos_old_generation/retail-demo-store/aws/cloudformation-templates/web-ui-pipeline.yaml
+
+
+2026-06-22 15:09:33,188 [MainThread  ] [ERROR]  YAML error parsing /home/alex/uni/intern/repos_old_generation/retail-demo-store/aws/cloudformation-templates/web-ui-pipeline.yaml: Duplicate resource found "Resource" (line 215)

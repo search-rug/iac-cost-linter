@@ -1,0 +1,47 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::Batch::ComputeEnvironment.ComputeEnvironment
+	File: /sam/template.yaml:257-278
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		257 |   ComputeEnvironment:
+		258 |     Type: "AWS::Batch::ComputeEnvironment"
+		259 |     Properties:
+		260 |       Type: "MANAGED"
+		261 |       ComputeResources:
+		262 |         Type: "EC2" # WE're going to use EC2 instead of Faergate because later we'll need GPUs
+		263 |         MinvCpus: 0 # Will spin down to zero if no jobs
+		264 |         DesiredvCpus: 0
+		265 |         MaxvCpus: 4 # Maximum one concurrent job 
+		266 |         InstanceTypes:
+		267 |           # - "optimal" #TODO(auberon): Experiment with optimal and spot instances.
+		268 |           - "g4dn.xlarge" # Smallest CUDA GPU instance. 4 vCPUs, T4 GPU
+		269 |           - "g3.4xlarge"
+		270 |         LaunchTemplate:
+		271 |           LaunchTemplateId: !Ref GpuLaunchTemplate
+		272 |           Version: !GetAtt GpuLaunchTemplate.LatestVersionNumber
+		273 |         Subnets:
+		274 |           - !Ref Subnet
+		275 |         SecurityGroupIds:
+		276 |           - !Ref SecurityGroup
+		277 |         InstanceRole: !Ref IamInstanceProfile
+		278 |       ServiceRole: !Ref BatchServiceRole
+
+
+No errors

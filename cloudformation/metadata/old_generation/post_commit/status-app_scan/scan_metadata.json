@@ -1,0 +1,40 @@
+{
+  "scan_id": "20260622T125215Z_status-app_018c277",
+  "scan_scope": "history",
+  "timestamp_start": "2026-06-22 14:52:14",
+  "timestamp_end": "2026-06-22 14:52:19",
+  "duration_seconds": 4.827,
+  "exit_code": 0,
+  "status": "completed_with_no_findings",
+  "repo": {
+    "name": "status-app",
+    "path": "/home/alex/uni/intern/repos_old_generation/status-app",
+    "remote_url": "git@github.com:guardian/status-app.git",
+    "branch": "",
+    "head_commit": "018c277e53700d397b89e583b1ff8aec3f695acd",
+    "head_commit_short": "018c277",
+    "working_tree_clean": true,
+    "cloudformation_file_count": 0,
+    "cloudformation_files": []
+  },
+  "linter": {
+    "path": "/home/alex/uni/intern/linter/iac-cost-linter",
+    "remote_url": "git@github-uni:search-rug/iac-cost-linter.git",
+    "branch": "alex-develop",
+    "head_commit": "992d846de2fb9f757682f192920ed5255ef30a27",
+    "head_commit_short": "992d846",
+    "checks_dir": "/home/alex/uni/intern/linter/iac-cost-linter/cloudformation"
+  },
+  "environment": {
+    "checkov_version": "3.2.524",
+    "python_version": "Python 3.12.3"
+  },
+  "artifacts": {
+    "raw_text_output": "/home/alex/uni/intern/repos/cost-linter-analysis/og_raw/history/status-app_scan/20260622T125215Z_status-app_018c277/scan_output.txt",
+    "raw_json_output": "/home/alex/uni/intern/repos/cost-linter-analysis/og_raw/history/status-app_scan/20260622T125215Z_status-app_018c277/scan_output.json"
+  },
+  "execution": {
+    "command": "/home/alex/uni/intern/repos/cost-linter-analysis/.venv/bin/checkov --directory /home/alex/uni/intern/repos_old_generation/status-app --framework cloudformation --external-checks-dir /home/alex/uni/intern/linter/iac-cost-linter/cloudformation --check CKV_AWS_807 -o cli -o json --output-file-path console,/home/alex/uni/intern/repos/cost-linter-analysis/og_raw/history/status-app_scan/20260622T125215Z_status-app_018c277/scan_output.json",
+    "notes": "Linter run on remediation commits for old generation antipattern"
+  }
+}

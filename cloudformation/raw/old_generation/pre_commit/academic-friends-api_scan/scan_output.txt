@@ -1,0 +1,41 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.2.524 
+Update available 3.2.524 -> 3.3.1
+Run pip3 install -U checkov to update 
+
+
+cloudformation scan results:
+
+Passed checks: 0, Failed checks: 1, Skipped checks: 0, Parsing errors: 1
+
+Check: CKV_AWS_807: "Ensure instances do not use old generation instance classes to save cost"
+	FAILED for resource: AWS::RDS::DBInstance.MyDB
+	File: /deployment/CloudFormation.yaml:137-151
+	Guide: https://search-rug.github.io/iac-cost-patterns/old-generation/
+
+		137 |   MyDB:
+		138 |     Type: AWS::RDS::DBInstance
+		139 |     Condition: DeployDatabaseCondition
+		140 |     Properties:
+		141 |       AllocatedStorage: 20
+		142 |       DBInstanceClass: db.t3.micro
+		143 |       Engine: postgres
+		144 |       EngineVersion: 15.4
+		145 |       MasterUsername: postgres
+		146 |       MasterUserPassword: !Ref DBPassword
+		147 |       DBInstanceIdentifier: academic-friends-db-id
+		148 |       PubliclyAccessible: true
+		149 |       VPCSecurityGroups:
+		150 |       - !GetAtt MySecurityGroup.GroupId
+		151 |       DBName: academic_friends_db_rds
+
+Error parsing file /home/alex/uni/intern/repos_old_generation/academic-friends-api/documentation/academic-friends-api.postman_collection.json
+
+No errors
